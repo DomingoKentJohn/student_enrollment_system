@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Information and Enrollment System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Student Information and Enrollment System</h1>
+    <p>Enter a student's details and enrollment to see them together in one record.</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- INPUT: one form collects both student and enrollment data -->
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Register a student</h2>
+
+      <form id="student-form" novalidate>
+        <fieldset>
+          <legend>Student information</legend>
+
+          <div class="field">
+            <label for="student-id">Student ID</label>
+            <input type="text" id="student-id" placeholder="2026-001">
+            <span class="error" id="student-id-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input type="text" id="full-name" placeholder="Juan Dela Cruz">
+            <span class="error" id="full-name-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="course">Course</label>
+            <input type="text" id="course" placeholder="BS Information Technology">
+            <span class="error" id="course-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="year-level">Year level</label>
+            <select id="year-level">
+              <option value="">Select year level</option>
+              <option>First Year</option>
+              <option>Second Year</option>
+              <option>Third Year</option>
+              <option>Fourth Year</option>
+            </select>
+            <span class="error" id="year-level-error"></span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Enrollment information</legend>
+
+          <div class="field">
+            <label for="subject-name">Subject name</label>
+            <input type="text" id="subject-name" placeholder="Introduction to Computing">
+            <span class="error" id="subject-name-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="enrollment-status">Enrollment status</label>
+            <select id="enrollment-status">
+              <option value="">Select status</option>
+              <option>Enrolled</option>
+              <option>Pending</option>
+            </select>
+            <span class="error" id="enrollment-status-error"></span>
+          </div>
+        </fieldset>
+
+        <button type="submit">Save student record</button>
+      </form>
+    </section>
+
+    <!-- OUTPUT: student and enrollment details shown together -->
+    <section class="panel" aria-labelledby="records-title">
+      <h2 id="records-title">Student records</h2>
+      <p class="hint">Submitting an existing Student ID adds another subject to that student.</p>
+      <div id="records">
+        <p class="empty">No records yet. Fill in the form and save a student record.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
